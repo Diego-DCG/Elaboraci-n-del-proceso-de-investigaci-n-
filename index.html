@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investigación Arcade | Guía Web</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Poppins:wght@300;400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #00f2ff;
+            --secondary: #ff00ff;
+            --accent: #7000ff;
+            --bg-dark: #050510;
+            --bg-card: rgba(15, 15, 35, 0.9);
+            --text: #e0e0ff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scrollbar-width: thin;
+            scrollbar-color: var(--secondary) var(--bg-dark);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Fondo de Cuadrícula Animado */
+        .grid-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 242, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 242, 255, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            perspective: 500px;
+            z-index: -1;
+        }
+
+        .grid-background::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, transparent 60%, var(--bg-dark));
+        }
+
+        /* Barra de Navegación */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            background: rgba(5, 5, 16, 0.8);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .logo {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 18px;
+            color: var(--primary);
+            text-shadow: 2px 2px var(--secondary);
+            text-decoration: none;
+        }
+
+        /* Secciones Principales */
+        section {
+            min-height: 100vh;
+            padding: 120px 10% 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero {
+            text-align: center;
+        }
+
+        .pixel-art {
+            width: 150px;
+            margin-bottom: 30px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        h1 {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 3.5rem;
+            color: var(--primary);
+            text-shadow: 5px 5px var(--secondary);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .tagline {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        /* Tarjetas de Contenido */
+        .container {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .title-neon {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 24px;
+            color: var(--secondary);
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .arcade-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 2px solid var(--primary);
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 20px var(--primary);
+        }
+
+        .card i {
+            font-size: 30px;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            color: var(--primary);
+            font-family: 'Press Start 2P', cursive;
+            font-size: 12px;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .card p {
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .level-badge {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 10px;
+            background: var(--accent);
+            padding: 5px 10px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+        }
+
+        /* Estructura Interactiva (Tabs) */
+        .tabs-container {
+            width: 100%;
+            background: var(--bg-card);
+            border: 2px solid var(--accent);
+            border-radius: 20px;
+            display: flex;
+            min-height: 500px;
+        }
+
+        .tabs-nav {
+            width: 30%;
+            border-right: 2px solid var(--accent);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--text);
+            padding: 20px;
+            text-align: left;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+            border-bottom: 1px solid rgba(112, 0, 255, 0.2);
+        }
+
+        .tab-btn:hover, .tab-btn.active {
+            background: var(--accent);
+            color: white;
+        }
+
+        .tab-content {
+            width: 70%;
+            padding: 50px;
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Estilos de Lista */
+        ul {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        li {
+            margin-bottom: 15px;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        li::before {
+            content: '▶';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+        }
+
+        /* Pie de Página */
+        footer {
+            padding: 60px;
+            text-align: center;
+            border-top: 2px solid var(--accent);
+            background: #000;
+        }
+
+        .btn-start {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 15px 40px;
+            background: var(--secondary);
+            color: white;
+            text-decoration: none;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 14px;
+            clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+            transition: 0.3s;
+        }
+
+        .btn-start:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px var(--secondary);
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .tabs-container { flex-direction: column; }
+            .tabs-nav { width: 100%; border-right: none; border-bottom: 2px solid var(--accent); }
+            .tab-content { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="grid-background"></div>
+
+    <nav>
+        <a href="#" class="logo">INVESTIGACIÓN.EXE</a>
+        <div style="font-family: 'Press Start 2P'; font-size: 10px;">LEVEL 01</div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="inicio" class="hero">
+        <div class="pixel-art">
+            <svg viewBox="0 0 100 100" width="100" height="100">
+                <rect x="20" y="20" width="60" height="60" fill="none" stroke="#00f2ff" stroke-width="4"/>
+                <rect x="35" y="35" width="30" height="30" fill="#ff00ff"/>
+                <path d="M10 10 L30 10 L30 30" fill="none" stroke="#7000ff" stroke-width="4"/>
+                <path d="M90 90 L70 90 L70 70" fill="none" stroke="#7000ff" stroke-width="4"/>
+            </svg>
+        </div>
+        <h1>GUÍA DE<br>INVESTIGACIÓN</h1>
+        <p class="tagline">PREMIUM ARCADE EDITION</p>
+        <a href="#proceso" class="btn-start">PRESS START</a>
+    </section>
+
+    <!-- Process Section (8 Steps) -->
+    <section id="proceso">
+        <h2 class="title-neon">PASOS DE INVESTIGACIÓN</h2>
+        <div class="container arcade-grid">
+            <!-- Paso 1 -->
+            <div class="card">
+                <div class="level-badge">STEP 01</div>
+                <i class="fa-solid fa-question"></i>
+                <h3>IDENTIFICACIÓN</h3>
+                <p>Preguntarnos qué queremos saber y detectar la necesidad.</p>
+            </div>
+            <!-- Paso 2 -->
+            <div class="card">
+                <div class="level-badge">STEP 02</div>
+                <i class="fa-solid fa-bullseye"></i>
+                <h3>SELECCIÓN</h3>
+                <p>Elegir el tema o problema a investigar lo más detalladamente posible.</p>
+            </div>
+            <!-- Paso 3 -->
+            <div class="card">
+                <div class="level-badge">STEP 03</div>
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <h3>DOCUMENTACIÓN</h3>
+                <p>Revisar investigaciones previas publicadas sobre el tema.</p>
+            </div>
+            <!-- Paso 4 -->
+            <div class="card">
+                <div class="level-badge">STEP 04</div>
+                <i class="fa-solid fa-map"></i>
+                <h3>PLANIFICACIÓN</h3>
+                <p>Establecer un plan de trabajo esquemático o detallado.</p>
+            </div>
+            <!-- Paso 5 -->
+            <div class="card">
+                <div class="level-badge">STEP 05</div>
+                <i class="fa-solid fa-flask"></i>
+                <h3>TRABAJO DE CAMPO</h3>
+                <p>Desarrollo de la fase práctica y recolección de datos.</p>
+            </div>
+            <!-- Paso 6 -->
+            <div class="card">
+                <div class="level-badge">STEP 06</div>
+                <i class="fa-solid fa-pen-fancy"></i>
+                <h3>REDACCIÓN</h3>
+                <p>Escribir el cuerpo del trabajo de investigación.</p>
+            </div>
+            <!-- Paso 7 -->
+            <div class="card">
+                <div class="level-badge">STEP 07</div>
+                <i class="fa-solid fa-check-double"></i>
+                <h3>CONCLUSIONES</h3>
+                <p>Elaborar las tesis finales extraídas del estudio.</p>
+            </div>
+            <!-- Paso 8 -->
+            <div class="card">
+                <div class="level-badge">STEP 08</div>
+                <i class="fa-solid fa-comment-dots"></i>
+                <h3>COMUNICACIÓN</h3>
+                <p>Presentar el trabajo y comunicar las conclusiones al público.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Structure Section (Interactive) -->
+    <section id="estructura">
+        <h2 class="title-neon">ESTRUCTURA DEL JUEGO</h2>
+        <div class="container">
+            <div class="tabs-container">
+                <div class="tabs-nav">
+                    <button class="tab-btn active" onclick="openTab(event, 'portada')">01. PORTADA</button>
+                    <button class="tab-btn" onclick="openTab(event, 'indice')">02. ÍNDICE</button>
+                    <button class="tab-btn" onclick="openTab(event, 'intro')">03. INTRODUCCIÓN</button>
+                    <button class="tab-btn" onclick="openTab(event, 'desarrollo')">04. DESARROLLO</button>
+                    <button class="tab-btn" onclick="openTab(event, 'final')">05. CONCLUSIONES</button>
+                    <button class="tab-btn" onclick="openTab(event, 'biblio')">06. BIBLIOGRAFÍA</button>
+                </div>
+                <div id="portada" class="tab-content active">
+                    <h3>The Start Screen</h3>
+                    <p>Es la tarjeta de presentación de tu investigación. Debe ser impecable.</p>
+                    <ul>
+                        <li><strong>Título del estudio:</strong> Atractivo y preciso.</li>
+                        <li><strong>Autor:</strong> Tu nombre completo.</li>
+                        <li><strong>Identidad:</strong> Colegio, empresa o institución.</li>
+                    </ul>
+                </div>
+                <div id="indice" class="tab-content">
+                    <h3>The Map select</h3>
+                    <p>La hoja de ruta esencial para que el lector no se pierda.</p>
+                    <ul>
+                        <li>Ubicado justo después de la portada.</li>
+                        <li>Señala apartados y subapartados.</li>
+                        <li>Indica claramente el número de página.</li>
+                    </ul>
+                </div>
+                <div id="intro" class="tab-content">
+                    <h3>Mission Briefing</h3>
+                    <p>Explica las reglas del juego y por qué estamos aquí.</p>
+                    <ul>
+                        <li><strong>Motivación:</strong> Por qué investigas esto.</li>
+                        <li><strong>Objetivos:</strong> ¿Qué quieres conseguir?</li>
+                        <li><strong>Contexto:</strong> Un breve adelanto del tema.</li>
+                    </ul>
+                </div>
+                <div id="desarrollo" class="tab-content">
+                    <h3>Gameplay Core</h3>
+                    <p>El corazón de la aventura. Donde ocurre la acción real.</p>
+                    <ul>
+                        <li>Presentación de datos y conceptos.</li>
+                        <li>Uso de esquemas, tablas e infografías.</li>
+                        <li>Contextualización de las ideas principales.</li>
+                    </ul>
+                </div>
+                <div id="final" class="tab-content">
+                    <h3>Final Score</h3>
+                    <p>Los resultados tras haber derrotado al problema.</p>
+                    <ul>
+                        <li>Tesis extraídas de la investigación.</li>
+                        <li>Recomendaciones para futuros "jugadores".</li>
+                        <li>Resumen de los hallazgos clave.</li>
+                    </ul>
+                </div>
+                <div id="biblio" class="tab-content">
+                    <h3>Credits</h3>
+                    <p>Reconocimiento a quienes te ayudaron en la misión.</p>
+                    <ul>
+                        <li>Orden alfabético estricto.</li>
+                        <li>Formato académico oficial (APA, etc.).</li>
+                        <li>Citas precisas de autores y revistas.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Style Section -->
+    <section id="estilo" style="background: linear-gradient(to bottom, var(--bg-dark), #1a0033);">
+        <h2 class="title-neon">REGLAS DE ESTILO</h2>
+        <div class="container" style="text-align: center;">
+            <div class="arcade-grid">
+                <div class="card" style="border-color: var(--secondary);">
+                    <h3>VOZ PROPIA</h3>
+                    <p>Redacta siempre en <strong>tercera persona</strong> (ej. "Se analizó..." en lugar de "Yo analicé").</p>
+                </div>
+                <div class="card" style="border-color: var(--secondary);">
+                    <h3>LENGUAJE</h3>
+                    <p>Usa un tono <strong>formal</strong> y evita términos ambiguos o confusos.</p>
+                </div>
+                <div class="card" style="border-color: var(--secondary);">
+                    <h3>CITAS</h3>
+                    <p>Evita el exceso de citas textuales. ¡Queremos leer tus conclusiones!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p style="font-family: 'Press Start 2P'; font-size: 10px; color: var(--primary);">GAME OVER? NO, JUST THE BEGINNING.</p>
+        <p style="margin-top: 20px; font-size: 14px; opacity: 0.6;">Guía Educativa Interactiva - Estilo Arcade 2024</p>
+    </footer>
+
+    <script>
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].classList.remove("active");
+            }
+            tablinks = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active");
+            }
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+
+        // Efecto de scroll suave para los enlaces
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
